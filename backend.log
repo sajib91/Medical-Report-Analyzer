@@ -1,0 +1,78 @@
+INFO:     Will watch for changes in these directories: ['/Users/md.khayrulislamsajib/Desktop/medical-report-analyzer/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [4777] using WatchFiles
+INFO:     Started server process [4785]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+🚀 Starting Medical Report Analyzer API...
+✓ Database initialized successfully
+INFO:     127.0.0.1:54994 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54996 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'venv/lib/python3.14/site-packages/scipy/linalg/decomp_svd.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_decomp_polar.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_basic.py', 'venv/lib/python3.14/site-packages/scipy/linalg/__init__.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4785]
+INFO:     Started server process [5247]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'venv/lib/python3.14/site-packages/scipy/linalg/decomp.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_special_matrices.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_procrustes.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_decomp_lu.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5247]
+WARNING:  WatchFiles detected changes in 'venv/lib/python3.14/site-packages/scipy/linalg/decomp_cholesky.py', 'venv/lib/python3.14/site-packages/scipy/linalg/matfuncs.py'. Reloading...
+INFO:     Started server process [5248]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5248]
+WARNING:  WatchFiles detected changes in 'venv/lib/python3.14/site-packages/scipy/linalg/decomp_lu.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_solvers.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_decomp_cossin.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_decomp_ldl.py'. Reloading...
+INFO:     Started server process [5256]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5256]
+INFO:     Started server process [5261]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+🚀 Starting Medical Report Analyzer API...
+✓ Database initialized successfully
+INFO:     127.0.0.1:55000 - "POST /api/v1/reports/upload HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55004 - "GET /api/v1/reports/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55006 - "GET /api/v1/reports/8 HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'venv/lib/python3.14/site-packages/scipy/linalg/_expm_frechet.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_matfuncs_sqrtm.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_testutils.py', 'venv/lib/python3.14/site-packages/scipy/linalg/decomp_qr.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_matfuncs_inv_ssq.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_sketches.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5261]
+WARNING:  WatchFiles detected changes in 'venv/lib/python3.14/site-packages/scipy/linalg/_decomp_svd.py', 'venv/lib/python3.14/site-packages/scipy/linalg/blas.py', 'venv/lib/python3.14/site-packages/scipy/linalg/_decomp.py'. Reloading...
+INFO:     Started server process [5266]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5266]
+INFO:     Started server process [5272]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+🚀 Starting Medical Report Analyzer API...
+✓ Database initialized successfully
+INFO:     127.0.0.1:55009 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55012 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55017 - "POST /api/v1/reports/upload HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55021 - "GET /api/v1/reports/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55023 - "GET /api/v1/reports/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55028 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55030 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55034 - "GET /api/v1/reports/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55036 - "GET /api/v1/reports/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55042 - "GET /api/v1/reports/user/1?skip=0&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55046 - "GET /api/v1/reports/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55048 - "GET /api/v1/reports/8 HTTP/1.1" 200 OK

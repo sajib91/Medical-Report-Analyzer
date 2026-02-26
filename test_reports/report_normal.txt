@@ -1,0 +1,38 @@
+PATIENT MEDICAL REPORT
+========================
+Date: 2026-02-25
+Patient Name: John Smith
+Age: 35 years
+Gender: Male
+
+VITAL SIGNS
+----------
+Blood Pressure: 120/78 mmHg
+Heart Rate: 72 bpm
+Temperature: 37.1°C
+
+LABORATORY RESULTS
+------------------
+Complete Blood Count:
+- Hemoglobin: 14.8 g/dL
+- Hematocrit: 44%
+
+Metabolic Panel:
+- Fasting Glucose: 95 mg/dL
+- Total Cholesterol: 185 mg/dL
+- LDL Cholesterol: 110 mg/dL
+- HDL Cholesterol: 55 mg/dL
+- Triglycerides: 125 mg/dL
+
+Renal Function:
+- Creatinine: 0.9 mg/dL
+- Sodium: 140 mEq/L
+- Potassium: 4.2 mEq/L
+
+CLINICAL IMPRESSION
+-------------------
+All values within normal ranges. Patient is in good health condition.
+No medical intervention required at this time.
+
+Physician: Dr. Michael Johnson
+License: MD-45678

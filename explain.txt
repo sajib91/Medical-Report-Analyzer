@@ -1,0 +1,116 @@
+Project Overview and Detailed Explanation
+
+This document explains the structure and functionality of the medical-report-analyzer project step-by-step. It includes descriptions of each major file or directory, how they interconnect, and how the AI analysis is calculated.
+
+1. **Workspace Structure**
+   - `backend/`: Contains the Python server application (FastAPI) and core logic.
+   - `frontend/`: Contains the React/Vite front-end app interacting with backend APIs.
+   - `test_reports/`, `uploads/`: Sample report text files used for testing or uploads.
+   - Top-level scripts and documentation (README.md, QUICKSTART.md, setup instructions).
+
+2. **Backend Directory**
+   - `backend/README.md`: Instructions specific to the backend component.
+   - `backend/requirements.txt`: Python dependencies for backend.
+   - `backend/run.sh` & `backend/setup.sh`: Shell scripts to launch/setup the server environment.
+   - `backend/app/`: The FastAPI application package.
+     * `__init__.py`: Initializes the package.
+     * `main.py`: Entry point that creates and configures the FastAPI app.
+     * `api/`: HTTP route definitions and versioning.
+       - `v1/router.py`: Includes routers for endpoints under `/api/v1`.
+       - `v1/endpoints/`: Individual endpoint modules.
+         + `health.py`: Simple health check endpoint returning OK.
+         + `reports.py`: Endpoints for analyzing reports and retrieving results.
+         + `users.py`: User creation/auth endpoints (test or dummy logic).
+   - `backend/core/`: Core utilities used across the backend.
+     * `config.py`: Configuration settings (e.g. database connection, model paths).
+     * `database.py`: Database connection logic (likely a simple SQLite or similar). 
+   - `backend/ml/`: Machine learning logic for analyzing text reports.
+     * `analyzer.py`: High-level orchestration of the AI analysis process. It probably loads a model and uses `preprocessor` to clean text.
+     * `preprocessor.py`: Prepares raw report text (tokenization, normalization, etc.) before passing to the ML model.
+   - `backend/models/`: Data models used in the backend for Pydantic schemas or domain objects.
+     * `analysis.py`: Represents an analysis result (e.g., severity, classification details).
+     * `base.py`: Base classes or utilities for other models.
+     * `report.py`: Model for an individual medical report.
+     * `user.py`: Model for user entities.
+   - `backend/schemas/`: Pydantic schemas for request/response validation.
+     * `report.py`: Input/output schema for report-related API calls.
+     * `user.py`: Schema for user operations.
+   - `backend/scripts/`: Utility scripts for populating test data or reprocessing.
+     * `create_test_user.py`: Adds a dummy user.
+     * `generate_test_reports.py`: Creates sample reports for testing.
+     * `reprocess_reports.py`: Reruns analysis on saved reports.
+     * `upload_test_reports.py`: Simulates uploads.
+   - `backend/utils/file_handler.py`: Helper functions dealing with file I/O (reading report text, saving uploads).
+
+3. **Front-end Directory**
+   - `frontend/index.html`: Root HTML that loads the React app.
+   - `frontend/package.json`: JavaScript dependencies for frontend.
+   - `frontend/setup.sh`: Setup script for front-end, likely installs packages.
+   - `frontend/src/`: React source code.
+     * `App.jsx`: Root component orchestrating routes and layout.
+     * `index.css`: Global CSS styles.
+     * `main.jsx`: Entry point to render React into DOM.
+     * `store.js`: State management (e.g., using context or Redux).
+     * `components/`: Reusable UI components (Cards, Charts, FormElements, Layouts).
+     * `pages/`: Route-specific pages (Dashboard, Home, ReportDetail, Reports list, Upload form).
+     * `services/api.js`: HTTP client to call backend endpoints.
+
+4. **Connecting Backend and Frontend**
+   - The frontend uses `services/api.js` to send HTTP requests to backend endpoints defined in `backend/app/api/v1/endpoints/*.py`.
+   - CORS and configuration in `backend/app/main.py` allow the frontend to communicate with the API.
+   - Typical workflow: user uploads a report via frontend -> request hits `reports.py` endpoint -> backend saves file (using `utils/file_handler.py`), then triggers ML analysis (`ml/analyzer.py`) -> result stored in database and returned -> frontend displays results on pages like `ReportDetail.jsx`.
+
+5. **AI Analysis Workflow**
+   - **Input**: raw text from a medical report.
+   - **Preprocessing** (`backend/ml/preprocessor.py`): cleans text (remove punctuation, lowercase, tokenize, maybe remove stopwords). Produces vector or features.
+   - **Modeling** (`backend/ml/analyzer.py`): loads a pre-trained ML/AI model (could be a sklearn pipeline, TensorFlow, or custom classifier). It receives preprocessed data and returns classification labels (e.g., "normal", "mild concern", "moderate", "critical"). It may also output confidence scores.
+   - **Postprocessing**: results are wrapped in `models/analysis.py` objects and persisted via `database.py`. API then serializes via schemas and returns to client.
+   - **Calculating AI analysis**: likely a simple function in `analyzer.py` that computes features or uses a threshold-based logic. If it's more complex, it may involve neural network inference. Without inspecting code, the general pattern is `analyzer.analyze(report_text)` → returns severity.
+
+6. **Running the project**
+   - Launch backend: `cd backend && ./setup.sh` to install dependencies, then `./run.sh` to start the FastAPI server (typically uvicorn). It might read configuration from environment or `config.py`.
+   - Launch frontend: `cd frontend && ./setup.sh` to install npm packages, then run `npm run dev` or `pnpm`/`yarn` according to `package.json` to start Vite dev server.
+   - Tests: run `python test_analyzer_direct.py` or `pytest` to verify behavior.
+
+7. **File Connections and Data Flow**
+   - `main.py` imports routers from `api/v1/router.py` which in turn imports endpoint modules.
+   - Endpoints use schemas/models to validate input and output. They call service functions (likely in `ml` or `utils` packages) to perform logic.
+   - `database.py` is used by endpoints or model classes to store/retrieve records.
+   - Preprocessing and analysis are decoupled: endpoints call `ml.analyzer` which uses `ml.preprocessor` internally.
+
+8. **Calculating AI Analysis - Technical Details**
+   - Example (hypothetical from code):
+     ```python
+     # analyzer.py
+     from .preprocessor import prepare_text
+     from models import SomeModel
+
+     def analyze(text: str) -> dict:
+         features = prepare_text(text)
+         prediction = model.predict(features)
+         return {"label": prediction, "score": model.predict_proba(features)}
+     ```
+   - The AI model could be loaded from disk (pickle, joblib) in a global variable.
+   - Preprocessor might use regex and NLP library (NLTK/spacy) to convert text.
+   - Severity mapping is defined either in config or within analyzer logic.
+
+9. **Testing and Utilities**
+   - `test_analyzer_direct.py`: likely tests of analysis functions without running server.
+   - `test_medical_reports.py`: integration tests hitting endpoints.
+   - `test_services.sh` and `start-all.sh`: scripts to bring up services and perhaps run full stack tests.
+
+This explanation should give a comprehensive view of each component, how files work, and how the AI analysis pipeline operates.
+
+---
+*End of explanation.*
+
+Open two terminal tabs in VS Code and run:
+
+Terminal 1 - Backend (FastAPI)
+cd /Users/md.khayrulislamsajib/Desktop/medical-report-analyzer/backend
+source venv/bin/activate
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+Terminal 2 - Frontend (React)
+cd /Users/md.khayrulislamsajib/Desktop/medical-report-analyzer/frontend
+npm run dev

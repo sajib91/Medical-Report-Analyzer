@@ -1,0 +1,57 @@
+PATIENT MEDICAL REPORT - CRITICAL
+==================================
+Date: 2026-02-22
+Patient Name: Elizabeth Martinez
+Age: 67 years
+Gender: Female
+
+VITAL SIGNS
+----------
+Blood Pressure: 165/105 mmHg (CRITICAL)
+Heart Rate: 105 bpm (HIGH)
+Temperature: 38.5°C (FEVER)
+
+LABORATORY RESULTS
+------------------
+Complete Blood Count:
+- Hemoglobin: 9.5 g/dL (SEVERELY LOW)
+- Hematocrit: 28%
+
+Metabolic Panel:
+- Fasting Glucose: 285 mg/dL (CRITICALLY HIGH - Severe Diabetes)
+- Total Cholesterol: 310 mg/dL (VERY HIGH)
+- LDL Cholesterol: 220 mg/dL (VERY HIGH)
+- HDL Cholesterol: 25 mg/dL (CRITICALLY LOW)
+- Triglycerides: 450 mg/dL (CRITICALLY HIGH)
+
+Renal Function:
+- Creatinine: 2.1 mg/dL (SEVERELY ELEVATED - Kidney Dysfunction)
+- Sodium: 132 mEq/L (LOW - Hyponatremia)
+- Potassium: 6.2 mEq/L (HIGH - Hyperkalemia)
+
+CLINICAL IMPRESSION
+-------------------
+CRITICAL STATUS: Patient requires IMMEDIATE medical attention. Multiple severe
+abnormalities present:
+1. Uncontrolled hypertensive emergency (BP 165/105)
+2. Severe diabetic hyperglycemia (285 mg/dL)
+3. Acute kidney disease stage 3 (Creatinine 2.1)
+4. Severe anemia (Hemoglobin 9.5)
+5. Critical lipid disorder with very high triglycerides
+6. Fever indicates possible infection
+7. Electrolyte imbalance (high K+, low Na+)
+
+IMMEDIATE ACTIONS REQUIRED:
+- Emergency hospital admission recommended
+- Endocrinology and nephrology consultation
+- IV insulin therapy
+- Dialysis evaluation
+- Infection workup
+- Transfusion may be required
+
+This patient is at high risk for acute complications including stroke,
+myocardial infarction, acute kidney injury, and diabetic ketoacidosis.
+
+Physician: Dr. Michael Chen
+License: MD-45681
+URGENT - Contact physician immediately
